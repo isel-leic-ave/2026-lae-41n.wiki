@@ -118,6 +118,105 @@ _23-02-2025_ - C.0.08
 
 - [Lab1](https://github.com/isel-leic-ave/2026-lae-41n/blob/main/Lesson02/lab1-guide.md)
 - [Lesson Code in Github](https://github.com/isel-leic-ave/2026-lae-41n/tree/main/Lesson02)
-- [Lesson 02 Video](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQCMFZfaIvtsTZr8SvsOpE0yAWiI9Ipx2WC1lulKibACfAk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Addy7e)
+- [Lesson 02 Recording](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQCMFZfaIvtsTZr8SvsOpE0yAWiI9Ipx2WC1lulKibACfAk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Addy7e)
+
+---
+
+
+## <a name="lesson-03">Lesson 03 - JVM componentes and Type System</a>
+
+_27-02-2025_ - C.2.07
+
+### Class Summary
+
+- Lesson 03 of LAE (Languages and Execution Environments) focused on the dynamic loading of types in the JVM
+- Explored the JVM class loading mechanism and its implications for program execution
+- Examined bytecode structure using javap disassembler tool
+- Introduced type systems as fundamental concepts governing programming languages
+- Distinguished between primitive and non-primitive types in Java and JVM contexts
+
+### Topics
+
+### Dynamic Class Loading in JVM
+
+- **ClassLoader demonstration with compilation example**
+  - Compiled App.java containing multiple types (X, Y classes)
+  - Each type generates separate .class files (X.class, Y.class)
+  - JVM’s minimum distribution unit is the .class file containing type metadata
+- **Runtime loading behavior**
+  - Classes are loaded dynamically only when needed during execution
+  - Error only occurs when attempting to access missing class (e.g., when pressing enter)
+  - Demonstrated by removing X.class file - program runs until X class is actually referenced
+- **Entry point mechanics**
+  - JVM requires class name (not filename) as parameter to java command
+  - Any class can serve as entry point if it contains public static void main(String[] args)
+  - JVM searches for main method in specified class to begin execution
+
+### Advantages and Disadvantages of Dynamic Loading
+
+- **Benefits of dynamic loading**
+  - Smaller executable size - only loads necessary classes
+  - Allows runtime flexibility and modular updates
+  - Can update library classes without recompiling dependent code (if compatibility maintained)
+- **Compatibility requirements**
+  - Method signatures must remain unchanged (name, parameters, return type)
+  - Breaking signature compatibility causes NoSuchMethodError at runtime
+- **Runtime error risks**
+  - Some errors only manifest when specific code paths are executed
+  - Applications can run for months before encountering missing class errors
+  - Contrast with static linking where all dependencies verified at compile time
+
+### JVM Internal Components
+
+- **ClassLoader responsibilities**
+  - Loads .class files into memory when required
+  - Programmers can access ClassLoader programmatically for custom behavior
+  - Used for security validation (local vs. remote code policies)
+- **Verifier role**
+  - Validates that loaded classes conform to compile-time contracts
+  - Ensures method signatures match expected interfaces
+  - Performs runtime verification of type compatibility
+
+### Bytecode Analysis with javap
+
+- **Tool introduction and usage**
+  - javap is command-line disassembler included with JDK
+  - Shows actual JVM bytecode rather than high-level language representations
+  - Critical for understanding what actually exists in .class files vs. IDE interpretations
+- **Kotlin compilation example**
+  - Kotlin allows global functions but JVM requires all functions in classes
+  - Compiler creates synthetic class (AppKt) containing main method wrapper
+  - Demonstrates translation between language type systems
+- **Command options**
+  - Basic usage: javap ClassName shows method signatures
+  - -c flag displays bytecode instructions
+  - -v (verbose) shows complete metadata including constant pool tables
+
+### Type Systems Introduction
+
+- **Definition and importance**
+  - Type system serves as the “constitution” of a programming language
+  - Defines rules governing the language and available types
+  - Different languages have different type system complexity levels
+- **Universal type categories**
+  - All programming languages distinguish between primitive and non-primitive types
+  - Primitive types designed for performance optimization
+  - Non-primitive types provide more complex functionality
+- **Value vs. Reference semantics**
+  - Primitive types manipulated by value (copying actual data)
+  - Non-primitive types use references (copying memory addresses)
+  - Immutable types (like String in Kotlin) can behave like primitives for optimization
+- **JVM vs. language type systems**
+  - JVM has its own type system separate from source languages
+  - Compilers must translate between language and JVM type systems
+  - Example: Kotlin treats String as primitive, JVM treats it as non-primitive reference type
+
+---
+
+## Resources:
+
+- [Lesson Code in Github](https://github.com/isel-leic-ave/2026-lae-41n/tree/main/Lesson03)
+
+- [Lesson 03 recording](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQBkcRsep-lxSpjyWdQ_dFakAcCnEEL4Pabtvgi1Apia5XE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=sPVyoz)
 
 ---
