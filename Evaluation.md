@@ -10,18 +10,18 @@ A nota final será a melhor classificação obtida através da seguinte fórmula
 
 Detalhe de cada componente da avaliação:
 
-  * [T] **1 Teste** realizado na época normal de exames. Na época de recurso poderá ser repetido o teste.
-  * [P] **trabalho prático** com 3 partes, realizado em **grupos de 3 alunos**. A **classificação individual** de cada elemento do grupo será apurada em discussões dos trabalhos realizadas durante o semestre.
+  * [T] **Teste** realizado na época normal de exames. Na época de recurso poderá ser repetido o teste.
+  * [P] **Trabalho prático** realizado no laboratório ao longo do semestre individualmente e em grupo. A **classificação individual** de cada aluno será apurada com base em: **Laboratórios** realizados durante o semestre; **Entregas semanais** com a implementação dos guiões de laboratório; **Trabalho de grupo**; **Discussão final**.
 
 **Para ser aprovado na disciplina, o aluno deverá verificar todas as condições seguintes**:
 
-* A média ponderada de todas as componentes tem que ser superior a 9,5.
-* Cada uma das partes do trabalho tem que ser **entregue até à data limite** e ter uma **classificação superior a 9,5**.
-* Nota do testes tem que ser igual ou superior a 9,5 valores.
+* A média ponderada de todas as componentes tem de ser superior a 9,5.
+* Cada uma das entregas [P] **realizada até à data limite** e ter uma **classificação superior a 9,5**.
+* Nota de [T] tem de ser igual ou superior a 9,5 valores.
 
 ## <a name="EE">Época especial</a>
 
-A avaliação no exame de época especial de tem regras semelhantes às da época normal.
+A avaliação no exame de época especial tem regras semelhantes às da época normal.
 
 A componente teórica [T] consiste num teste escrito realizado na data da época especial de exames.
 
