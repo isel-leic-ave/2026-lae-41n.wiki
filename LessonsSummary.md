@@ -3,6 +3,7 @@
 * _23-02-2025_ - [Lesson 02 - Introduction and Modern VMs](#lesson-02)
 * _27-02-2025_ - [Lesson 03 - JVM componentes and Type System](#lesson-03)
 * _02-03-2025_ - [Lesson 04 - Kotlin Type System and Data Classes](#lesson-04)
+* _06-03-2025_ - [Lesson 05 - OOP, Inheritance, and JVM Bytecode](#lesson-05)
 
 ***
 
@@ -322,3 +323,119 @@ _02-03-2025_ - C.0.08
 - [Lab2](https://github.com/isel-leic-ave/2026-lae-41n/blob/main/lesson04-type-system/lab2-guide.md)
 - [Lesson Code in Github](https://github.com/isel-leic-ave/2026-lae-41n/tree/main/lesson04-type-system)
 - [Lesson 04 recording](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQA62u4Yn7kZQLfiQ3FCdwsmAZpYeL1ZCwyN9HL2Ej0GwGU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=n5DQgG)
+
+---
+
+
+## <a name="lesson-05">Lesson 05 - OOP, Inheritance, and JVM Bytecode</a>
+
+_06-03-2025_ - C.0.08
+
+### Class Summary:
+
+- Explanation of object-oriented programming fundamentals in Java
+- Class hierarchy concepts and inheritance mechanisms
+- Casting operations: upcasting (safe) and downcasting (requires runtime verification)
+- JVM bytecode examination: evaluation stack architecture and instruction execution
+- Analysis of checkcast instruction for runtime type verification
+
+### Topics:
+
+### Object-Oriented Programming Foundations
+
+- Java and JVM languages support object-oriented programming paradigm
+  - Became dominant during 1980s-2000s period
+  - Not a universal solution but offers specific advantages
+  - Modern technologies complement rather than replace OOP
+- Objects serve as primary components in OOP systems
+  - Objects are instances of classes
+  - Classes act as blueprints defining object characteristics and behaviors
+
+### Class Definition and Purpose
+
+- Classes represent real-world concepts (both physical and abstract entities)
+  - Example: Student class represents physical entities with specific attributes
+  - Example: Invoice class represents abstract business concepts
+- Classes define data characteristics and possible operations
+- Each object follows the same structure but contains different values
+
+### Three Pillars of Object-Oriented Languages
+
+1. Abstract Data Types
+   - Ability to define custom data types through classes
+   - Includes interfaces, enumerations, and other type constructs
+   - Each type serves different scopes and purposes
+2. Inheritance Capability
+   - Primary purpose: eliminate code duplication
+   - Enables creation of specialized classes from general ones
+   - Example: Person class as base, Student and Professor as specialized classes
+3. Third pillar (to be covered in future lessons)
+
+### Inheritance Mechanisms
+
+- Inheritance relationship: “extends” keyword creates parent-child relationships
+  - Child classes inherit all properties and methods from parent classes
+  - Child classes can add their own specific characteristics
+  - Strong relationship: “all B’s are A’s” but “not all A’s are B’s”
+- Type compatibility rules
+  - Objects can be assigned to variables of parent types (upcasting)
+  - Parent type variables can only access parent class members
+  - Two types involved: variable type (compile-time) and object type (runtime)
+
+### Casting Operations Analysis
+
+- Upcasting (safe operations)
+  - Converting from child type to parent type
+  - Always safe because child objects contain all parent characteristics
+  - No runtime verification required
+  - Example: assigning C object to A variable
+- Downcasting (potentially unsafe operations)
+  - Converting from parent type to child type
+  - Requires explicit cast operator
+  - Compiler cannot verify safety at compile-time
+  - Runtime verification mandatory through checkcast instruction
+
+### Multiple Inheritance Discussion
+
+- Java supports only single inheritance of implementation
+  - C++ supported multiple inheritance but caused significant problems
+  - Diamond problem: inheriting same parent class through multiple paths
+  - Modern languages (Java, Kotlin, Python, C#) avoid multiple inheritance
+  - Interface inheritance remains supported (different concept)
+
+### JVM Bytecode Architecture
+
+- Stack-based virtual machine design
+  - Evaluation stack serves as primary computation mechanism
+  - Instructions either push values onto stack or pop values from stack
+  - Stack follows LIFO (Last In, First Out) principle
+- Instruction categories and delta values
+  - Load instructions (iconst, ldc): positive delta (add to stack)
+  - Store instructions: negative delta (remove from stack)
+  - Arithmetic operations (iadd): neutral delta (consume operands, produce result)
+  - Method invocations: delta = parameters - return_values
+
+### Bytecode Instruction Examples
+
+- Constant loading: iconst_2, iconst_3 place immediate values on stack
+- Variable operations: istore_0, iload_0 transfer between stack and local variable table
+- Arithmetic: iadd consumes two integers, produces sum result
+- Method calls: invokestatic requires parameters on stack, may leave return value
+- Stack manipulation: pop removes unused return values, swap reorders stack elements
+
+### Runtime Type Verification
+
+- Checkcast instruction implementation
+  - Generated by compiler for explicit downcasting operations
+  - Verifies object type matches expected cast type at runtime
+  - Delta of zero: leaves object reference on stack if successful
+  - Throws ClassCastException if verification fails
+- Local variable table structure
+  - Each method maintains table of local variables and parameters
+  - Variables identified by numeric indices (0, 1, 2, etc.)
+  - Enables efficient bytecode generation and execution
+
+## Resources:
+
+- [Lesson Code in Github](https://github.com/isel-leic-ave/2026-lae-41n/tree/main/lesson05-boxing-unboxing)
+- [Lesson 05 recording](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQD80NO0uLaIQ6ApBf_bptvCAVRmI_gtzpe3vYGBSUNKqa0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=u18ELV)
