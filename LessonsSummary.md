@@ -2,6 +2,7 @@
 
 * _23-02-2025_ - [Lesson 02 - Introduction and Modern VMs](#lesson-02)
 * _27-02-2025_ - [Lesson 03 - JVM componentes and Type System](#lesson-03)
+* _02-03-2025_ - [Lesson 04 - Kotlin Type System and Data Classes](#lesson-04)
 
 ***
 
@@ -220,3 +221,104 @@ _27-02-2025_ - C.2.07
 - [Lesson 03 recording](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQBkcRsep-lxSpjyWdQ_dFakAbAc53IWSk2_6U1jyvCx4lw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=SMTISl)
 
 ---
+
+## <a name="lesson-04">Lesson 04 - Kotlin Type System and Data Classes</a>
+
+_02-03-2025_ - C.0.08
+
+### Class Summary:
+
+- Continuation of type system study comparing Kotlin, JVM, and Java type systems
+- Demonstrated how Kotlin’s high-level constructs translate to JVM bytecode through compiler work
+- Explored the concept of data classes and their automatic code generation capabilities
+- Illustrated the differences between classes and data classes in object handling (identity vs value semantics)
+- Introduced the taxonomy of types available in Kotlin and their practical applications
+
+### Topics:
+
+#### Type System Foundations
+
+- Type systems serve as the constitutional rules of programming languages
+- All imperative languages have types that restrict possible operations
+- Each language has its own type system with specific rules and available type categories
+
+#### Three-Language Comparison Framework
+
+- Kotlin: High-level language with rich type system
+- JVM: Lower-level virtual machine type system
+- Java: Direct mapping to JVM but more human-friendly than raw JVM instructions
+- Java and JVM have nearly direct relationship since they were developed together
+
+#### Kotlin Class Declaration Analysis
+
+- Single line of Kotlin code (class Rectangle(private val height: Int, var width: Int)) contains multiple pieces of information:
+  - Class creation with constructor
+  - Constructor parameters definition
+  - Property declarations with different mutability (val vs var)
+  - Visibility modifiers (private)
+- Properties have dual meaning: constructor parameters AND object properties initialized with those values
+
+#### Java Equivalent Implementation
+
+- Java requires significantly more verbose code for same functionality
+- Must explicitly declare private fields
+- Must implement getter and setter methods following naming conventions (getHeight(), setWidth())
+- Constructor must manually assign parameters to fields
+- Demonstrates the “no free lunch” principle: less writing requires more knowledge
+
+#### Property vs Field Concepts
+
+- Kotlin properties are logical access concepts (read/write operations)
+- Java fields are data storage members with separate behavior methods
+- Java best practice: private fields with public getter/setter methods for controlled access
+- Allows validation and control (e.g., preventing negative values)
+
+#### Compiler Translation Demonstration
+
+- Compiled both Kotlin and Java versions to bytecode using javap tool
+- Resulted in nearly identical JVM bytecode
+- Shows compiler’s role in translating high-level constructs to lower-level equivalents
+- Kotlin compiler generates significant boilerplate code automatically
+
+#### Data Classes Deep Dive
+
+- Adding data keyword to class dramatically increases generated methods
+- Automatically implements:
+  - toString() method showing class name and all property values
+  - equals() method for value-based comparison instead of identity-based
+  - copy() method for creating modified copies
+  - Additional utility methods
+
+#### Object Identity vs Value Semantics
+
+- Regular classes: objects compared by identity (reference equality)
+- Data classes: objects compared by content/value equality
+- Demonstrated with examples showing false for regular classes, true for data classes with same values
+- Use data classes when objects should be treated as value containers rather than unique entities
+
+#### Type Taxonomy in Kotlin
+
+- Available type categories: classes, data classes, enums, interfaces, objects, function types
+- Each serves different purposes like tools in a toolbox
+- Choice depends on intended use case and desired behavior
+- Kotlin offers more options than Java’s limited taxonomy (classes, interfaces, enums only)
+
+#### Global Functions and JVM Translation
+
+- Kotlin allows global functions outside classes
+- JVM doesn’t support global functions natively
+- Compiler translates global functions to static methods in generated classes
+- Shows how compiler bridges differences between language capabilities
+
+#### Property Implementation Strategies
+
+- Kotlin properties can be computed (val area get() = height * width)
+- Compiler optimizes: computed properties don’t generate backing fields
+- Value calculated at call time rather than stored
+- Demonstrates compiler intelligence in code generation optimization
+
+## Resources:
+
+- [Lab2](https://github.com/isel-leic-ave/2026-lae-41n/blob/main/lesson04-type-system/lab2-guide.md)
+- [Lesson Code in Github](https://github.com/isel-leic-ave/2026-lae-41n/tree/main/lesson04-type-system)
+- [Lesson 04 recording](https://iselpt-my.sharepoint.com/:v:/g/personal/lfalcao_cc_isel_pt/IQA62u4Yn7kZQLfiQ3FCdwsmAZpYeL1ZCwyN9HL2Ej0GwGU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=n5DQgG)
